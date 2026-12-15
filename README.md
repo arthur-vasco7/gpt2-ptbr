@@ -202,10 +202,11 @@ Para avaliar o comportamento gerativo dos modelos treinados, foram testadas quat
 * **GPT-2 SwiGLU (`Top-p = 0.9`, `T = 0.8`):**
   > No contexto brasileiro, onde se refere aos desafios enfrentados pela temática, a partir de uma pesquisa, a pesquisa foi organizada em cinco capítulos. No primeiro capítulo apresentamos a seguinte pergunta: O primeiro capítulo, intitulado “No segundo capítulo apresentamos os procedimentos metodológicos para o trabalho, a qual a pesquisa foi organizada em uma revisão, abordando os aspectos metodológicos e o aporte teórico que embasam a temática, a justificativa, abordando as considerações finais do
 
+
   
-## 7. Limitações e Trabalhos Futuros
+## 7. Limitações
 
 * **Capacidade Paramétrica (~11,4M):** Com 4 camadas e dimensão oculta `256`, os modelos capturam bem a sintaxe, os conectivos e o jargão acadêmico do corpus, mas não retêm conhecimento factual profundo nem sustentam coerência temática em textos longos.
 * **Janela de Contexto Curta (`256` tokens):** Limita o alcance de dependências discursivas entre parágrafos.
 * **Teto do Corpus e Risco de Overfitting:** Como o corpus de treino possui ~27,4M tokens, prolongar o treinamento muito além de 3–4 épocas sem aumentar o volume de dados tende a saturar o ganho em validação e induzir memorização do conjunto de treino.
-* **Próximos Passos:** Aplicar *weight tying* entre `tok_emb` e `out_head` (reduzindo ~4,1M parâmetros redundantes para realocar em profundidade de camadas), testar *Rotary Position Embeddings* (RoPE) e realizar *fine-tuning* supervisionado (SFT) para tarefas de resumo ou geração de seções acadêmicas.
+
