@@ -1,0 +1,23 @@
+Gerar texto modelo simpes:
+
+python -m src.generate \
+  --config configs/vanilla.json \
+  --checkpoint checkpoints/gpt2_ptbr_rasbt.pt \
+  --prompt "CONTEXTO" \
+  --max_new_tokens 80 \
+  --temperature 0.8 \
+  --top_k 40 \
+  --top_p 0.9 \
+  --seed 123
+
+Gerar texto modelo melhorado:
+
+python -m src.generate \
+  --config configs/modificado.json \
+  --checkpoint checkpoints/gpt2_ptbr_swiglu.pt \
+  --prompt "CONTEXTO" \
+  --max_new_tokens 80 \
+  --temperature 0.8 \
+  --top_k 40 \
+  --top_p 0.9 \
+  --seed 123

@@ -1,74 +1,38 @@
-import os, re, tiktoken
-from tokenizers import Tokenizer, decoders, models, pre_tokenizers, trainers
+from pathlib import Path
+from tokenizers import Tokenizer
 
-def train(train_path, out_dir, vocab_size=16000):
-    tokenizer = Tokenizer(models.BPE())
-    tokenizer.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False)
-    tokenizer.decoder = decoders.ByteLevel()
 
-    trainer = trainers.BpeTrainer(
-        vocab_size=vocab_size, special_tokens=['<|endoftext|>'], show_progress=True)
+class TokenizadorUFCG:
+    """Wrapper para o tokenizador ByteLevel BPE de 16k treinado no corpus da UFCG."""
 
-    tokenizer.train([train_path], trainer)
+    def __init__(self, tokenizer_path: str = "my_tokenizer_16k/tokenizer.json", eot_id: int = 0):
+        path = Path(tokenizer_path)
+        if not path.exists():
+            raise FileNotFoundError(f"Tokenizador não encontrado em: {path}")
+        self.tok = Tokenizer.from_file(str(path))
+        self.eot_id = eot_id
 
-    tokenizer.save(os.path.join(out_dir, 'tokenizer.json'))
-    tokenizer.model.save(out_dir)
+    @property
+    def vocab_size(self) -> int:
+        return self.tok.get_vocab_size()
 
-    return tokenizer
+    def encode(self, text: str, add_eot: bool = False) -> list[int]:
+        ids = self.tok.encode(text).ids
+        if add_eot:
+            ids.append(self.eot_id)
+        return ids
 
-def fertility(text, encode_fn):
-    clean_text = text.replace("<|endoftext|>", " ")
-    num_words = len(clean_text.split())
-    num_tokens = len(encode_fn(text))
-    fertility = num_tokens / num_words
-    return num_words, num_tokens, fertility
+    def decode(self, ids: list[int], skip_special_tokens: bool = True) -> str:
+        return self.tok.decode(ids, skip_special_tokens=skip_special_tokens)
 
-def main():
-    train_path = "data/train.txt"
-    val_path = "data/val.txt"
-    ref_tok_path = "data/tokenizer_16k/tokenizer.json"
-    out_dir = "my_tokenizer_16k"
-
-    my_tok = train(train_path, out_dir, vocab_size=16000)
-    ref_tok = Tokenizer.from_file(ref_tok_path)
-    gpt2_tok = tiktoken.get_encoding("gpt2")
-
-    print(f"ID <|endoftext|> (Próprio)    : {my_tok.token_to_id('<|endoftext|>')}")
-    print(f"ID <|endoftext|> (Referência) : {ref_tok.token_to_id('<|endoftext|>')}")
-
-    for split_name, path in [("TREINO (train.txt)", train_path), ("VALIDAÇÃO (val.txt)", val_path)]:
-        with open(path, "r", encoding="utf-8") as f:
-            text = f.read()
-
-        print(f"\n=== Fertilidade em {split_name} ===")
-        for label, encode_fn in [
-            ("Meu BPE 16k", lambda t: my_tok.encode(t).ids),
-            ("Referência BPE 16k", lambda t: ref_tok.encode(t).ids),
-            ("GPT-2 (tiktoken)", lambda t: gpt2_tok.encode(t, allowed_special={"<|endoftext|>"})),
-        ]:
-            words, tokens, fert = fertility(text, encode_fn)
-            print(f"{label:<20} | Palavras: {words:,} | Tokens: {tokens:,} | Fertilidade: {fert:.4f} tokens/palavra")
-
-    palavras_teste = [
-        "computação",
-        "científico",
-        "metodológicas",
-        "dá-lo",
-        "analisá-las",
-        "desenvolveram",
-        "implementaríamos",
-    ]
-
-    print("\n=== Comparação de Segmentação ===")
-    for palavra in palavras_teste:
-        my_pieces = [my_tok.decode([tid]) for tid in my_tok.encode(palavra).ids]
-        ref_pieces = [ref_tok.decode([tid]) for tid in ref_tok.encode(palavra).ids]
-        gpt2_pieces = [gpt2_tok.decode([tid]) for tid in gpt2_tok.encode(palavra)]
-
-        print(f"\nPalavra: '{palavra}'")
-        print(f"  Meu BPE 16k : {my_pieces} ({len(my_pieces)} tokens)")
-        print(f"  Referência  : {ref_pieces} ({len(ref_pieces)} tokens)")
-        print(f"  GPT-2       : {gpt2_pieces} ({len(gpt2_pieces)} tokens)")
-
-if __name__ == "__main__":
-    main()
+    def calcular_fertilidade(self, textos: list[str]) -> float:
+        """Retorna a média de tokens gerados por palavra (separada por espaços)."""
+        total_tokens = 0
+        total_palavras = 0
+        for texto in textos:
+            palavras = texto.split()
+            if not palavras:
+                continue
+            total_palavras += len(palavras)
+            total_tokens += len(self.encode(texto, add_eot=False))
+        return total_tokens / max(total_palavras, 1)

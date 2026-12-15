@@ -1,0 +1,54 @@
+{
+  "experiment_name": "gpt2_ptbr_vanilla_11m",
+  "seed": 123,
+  "tokenizer": {
+    "type": "ByteLevelBPE",
+    "path": "my_tokenizer_16k/tokenizer.json",
+    "vocab_size": 16000,
+    "eot_token": "<|endoftext|>",
+    "eot_id": 0
+  },
+  "model": {
+    "architecture": "GPTModel",
+    "ffn_activation": "GELU",
+    "vocab_size": 16000,
+    "context_length": 256,
+    "emb_dim": 256,
+    "n_heads": 4,
+    "n_layers": 4,
+    "ffn_hidden_dim": 1024,
+    "drop_rate": 0.1,
+    "qkv_bias": false,
+    "weight_tying": false,
+    "total_parameters": 11414016
+  },
+  "data": {
+    "train_tokens_file": "data/train_ids.npy",
+    "val_tokens_file": "data/val_ids.npy",
+    "train_tokens": 27446628,
+    "val_tokens": 1575960,
+    "stride": 256
+  },
+  "training": {
+    "batch_size": 64,
+    "tokens_per_batch": 16384,
+    "n_epochs": 3,
+    "batches_per_epoch": 1675,
+    "total_steps": 5025,
+    "total_tokens_budget": 82329600,
+    "optimizer": "AdamW",
+    "peak_lr": 0.0005,
+    "initial_lr": 0.00001,
+    "min_lr": 0.000001,
+    "warmup_ratio": 0.05,
+    "warmup_steps": 251,
+    "lr_schedule": "linear_warmup_cosine_decay",
+    "weight_decay": 0.1,
+    "grad_clip_max_norm": 1.0,
+    "mixed_precision": "fp16",
+    "eval_freq": 100,
+    "eval_iter": 5,
+    "ckpt_freq": 200,
+    "checkpoint_path": "checkpoints/gpt2_ptbr_rasbt.pt"
+  }
+}
