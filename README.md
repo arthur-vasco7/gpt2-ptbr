@@ -146,67 +146,63 @@ Para avaliar o comportamento gerativo dos modelos treinados, foram testadas quat
 
 ### Amostras Geradas
 
-> **Prompt:** `"Nos últimos anos,"`
->
-> * **GPT-2 Vanilla (Top-p = 0.9, T = 0.8):**
->   `Nos últimos anos, a área de pesquisa busca trazer impactos negativos sobre os problemas do desenvolvimento de processos de avaliação do processo de tomada de decisão.
+#### Prompt 1: `"Nos últimos anos,"`
 
-1.1 Objetivo geral
+* **GPT-2 Vanilla (`Top-p = 0.9`, `T = 0.8`):**
+  > Nos últimos anos, a área de pesquisa busca trazer impactos negativos sobre os problemas do desenvolvimento de processos de avaliação do processo de tomada de decisão.
+  >
+  > 1.1 Objetivo geral
+  >
+  > O objetivo geral desta pesquisa é analisar a técnica de estudo e desenvolvimento de sistemas de controle de software e de software de engenharia, e de forma detalhada, a partir de um sistema de implementação.
+  >
+  > 1.2.2 Objetivos Específicos
 
-O objetivo geral desta pesquisa é analisar a técnica de estudo e desenvolvimento de sistemas de controle de software e de software de engenharia, e de forma detalhada, a partir de um sistema de implementação.
+* **GPT-2 SwiGLU (`Top-p = 0.9`, `T = 0.8`):**
+  > Nos últimos anos, e consequentemente, na medida de ensino de língua materna.
+  >
+  > No Brasil, com o intuito de responder ao longo do ano de 2010, a escola é um dos alunos da escola com as escolas públicas e os alunos com deficiência. O professor de Sociologia se constitui em vista a necessidade de identificar e identificar e o ensino de leitura das aulas de língua portuguesa.
+  >
+  > Segundo Kleiman (2012),
 
-1.2.2 Objetivos Específicos
-`
->
-> * **GPT-2 SwiGLU (Top-p = 0.9, T = 0.8):**
->   `Nos últimos anos, e consequentemente, na medida de ensino de língua materna.
-
-No Brasil, com o intuito de responder ao longo do ano de 2010, a escola é um dos alunos da escola com as escolas públicas e os alunos com deficiência. O professor de Sociologia se constitui em vista a necessidade de identificar e identificar e o ensino de leitura das aulas de língua portuguesa.
-
-Segundo Kleiman (2012),
-`
-
-
-> **Prompt:** `"Este trabalho tem como objetivo"`
->
-> * **GPT-2 Vanilla (Top-p = 0.9, T = 0.8):**
->   `Este trabalho tem como objetivo avaliar a eficiência de uso de dados com o problema de pesquisa.
-`
->
-> * **GPT-2 SwiGLU (Top-p = 0.9, T = 0.8):**
->   `Este trabalho tem como objetivo analisar a eficácia dos objetivos específicos:
-
-• Identificar o desempenho do tema, com o objetivo geral da pesquisa;
-
-• Verificar os indicadores da pesquisa;
-
-• Identificar os aspectos do trabalho e os procedimentos metodológicos para o trabalho;
-
-• Analisar as conclusões do trabalho.
-
-• Analisar o tema em uma breve contextualização acerca do estudo;
-
-• Compreender os conceitos teóricos, que
-`
-
-
-> **Prompt:** `"No contexto brasileiro,"`
->
-> * **GPT-2 Vanilla (Top-p = 0.9, T = 0.8):**
->   `No contexto brasileiro, a partir da pesquisa.
-
-Para o capítulo II, intitulado A pesquisa, intitulado:
-
-O segundo capítulo discute o conceito de formação e os instrumentos e procedimentos de pesquisa.
-
-O segundo capítulo, intitulado: Introdução e análise dos dados coletados, os resultados obtidos com a metodologia adotada e os conceitos básicos, a partir de um estudo, o capítulo apresenta os resultados obtidos.
-`
->
-> * **GPT-2 SwiGLU (Top-p = 0.9, T = 0.8):**
->   `No contexto brasileiro, onde se refere aos desafios enfrentados pela temática, a partir de uma pesquisa, a pesquisa foi organizada em cinco capítulos. No primeiro capítulo apresentamos a seguinte pergunta: O primeiro capítulo, intitulado “No segundo capítulo apresentamos os procedimentos metodológicos para o trabalho, a qual a pesquisa foi organizada em uma revisão, abordando os aspectos metodológicos e o aporte teórico que embasam a temática, a justificativa, abordando as considerações finais do
-`
 ---
 
+#### Prompt 2: `"Este trabalho tem como objetivo"`
+
+* **GPT-2 Vanilla (`Top-p = 0.9`, `T = 0.8`):**
+  > Este trabalho tem como objetivo avaliar a eficiência de uso de dados com o problema de pesquisa.
+
+* **GPT-2 SwiGLU (`Top-p = 0.9`, `T = 0.8`):**
+  > Este trabalho tem como objetivo analisar a eficácia dos objetivos específicos:
+  >
+  > • Identificar o desempenho do tema, com o objetivo geral da pesquisa;
+  >
+  > • Verificar os indicadores da pesquisa;
+  >
+  > • Identificar os aspectos do trabalho e os procedimentos metodológicos para o trabalho;
+  >
+  > • Analisar as conclusões do trabalho.
+  >
+  > • Analisar o tema em uma breve contextualização acerca do estudo;
+  >
+  > • Compreender os conceitos teóricos, que
+
+---
+
+#### Prompt 3: `"No contexto brasileiro,"`
+
+* **GPT-2 Vanilla (`Top-p = 0.9`, `T = 0.8`):**
+  > No contexto brasileiro, a partir da pesquisa.
+  >
+  > Para o capítulo II, intitulado A pesquisa, intitulado:
+  >
+  > O segundo capítulo discute o conceito de formação e os instrumentos e procedimentos de pesquisa.
+  >
+  > O segundo capítulo, intitulado: Introdução e análise dos dados coletados, os resultados obtidos com a metodologia adotada e os conceitos básicos, a partir de um estudo, o capítulo apresenta os resultados obtidos.
+
+* **GPT-2 SwiGLU (`Top-p = 0.9`, `T = 0.8`):**
+  > No contexto brasileiro, onde se refere aos desafios enfrentados pela temática, a partir de uma pesquisa, a pesquisa foi organizada em cinco capítulos. No primeiro capítulo apresentamos a seguinte pergunta: O primeiro capítulo, intitulado “No segundo capítulo apresentamos os procedimentos metodológicos para o trabalho, a qual a pesquisa foi organizada em uma revisão, abordando os aspectos metodológicos e o aporte teórico que embasam a temática, a justificativa, abordando as considerações finais do
+
+  
 ## 7. Limitações e Trabalhos Futuros
 
 * **Capacidade Paramétrica (~11,4M):** Com 4 camadas e dimensão oculta `256`, os modelos capturam bem a sintaxe, os conectivos e o jargão acadêmico do corpus, mas não retêm conhecimento factual profundo nem sustentam coerência temática em textos longos.
