@@ -28,8 +28,7 @@ gpt2-ptbr/
 │   ├── model.py                      # GPTModel (Vanilla) e GPTModelSwiGLU
 │   ├── train.py                      # Pipeline de pré-treino (AMP FP16/FP32, warmup + cosine decay)
 │   └── generate.py                   # Decodificação autoregressiva (Greedy, Temp, Top-k, Top-p)
-├── evaluate.py                       # Avaliação rigorosa de Loss, Perplexidade e BPB Exato
-├── [NOME_DO_NOTEBOOK].ipynb          # Notebook completo executado no Kaggle com saídas preservadas
+├── evaluate.py                       # Avaliação rigorosa de Loss, Perplexidade e BPB Exato       
 ├── requirements.txt                  # Dependências do projeto
 └── README.md                         # Relatório técnico e guia de reprodutibilidade
 ```
