@@ -21,3 +21,9 @@ python -m src.generate \
   --top_k 40 \
   --top_p 0.9 \
   --seed 123
+
+Calcular Val Loss, PPL e BPB Exato (leva ~2-3 min na CPU):
+python evaluate.py --config configs/modificado.json --checkpoint checkpoints/gpt2_ptbr_swiglu.pt
+
+Conferir integridade SHA-256 dos checkpoints:
+sha256sum checkpoints/*.pt
